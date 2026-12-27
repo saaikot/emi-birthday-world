@@ -30,7 +30,7 @@ export const BIRTHDAY_CONFIG = {
   heroPortraitAlt: 'Featured birthday portrait of Emi',
   finalPortrait: 'images/emi-63.webp',
   finalPortraitAlt: 'Final closing portrait of Emi',
-  audioSrc: 'audio/your-song.mp3',
+  audioSrc: '/audio/birthday-song.mp3',
   audioTitle: 'For Emi — Birthday Instrumental',
   totalPhotos: 88,
   heroFrameNumber: 63,
@@ -1527,15 +1527,17 @@ export default function App() {
       )}
 
       <audio
-        ref={audioRef}
-        src={BIRTHDAY_CONFIG.audioSrc}
-        loop
-        preload="none"
-        onError={() => {
-          setAudioError(true);
-          setIsPlaying(false);
-        }}
-      />
+  key={BIRTHDAY_CONFIG.audioSrc}
+  ref={audioRef}
+  src={BIRTHDAY_CONFIG.audioSrc}
+  loop
+  preload="metadata"
+  onCanPlay={() => setAudioError(false)}
+  onError={() => {
+    setAudioError(true);
+    setIsPlaying(false);
+  }}
+/>
 
       <div className="fixed bottom-4 right-4 z-40 flex items-center gap-2.5 px-3.5 py-2.5 rounded-full bg-[#0D2132]/90 border border-[#8FD0E0]/40 backdrop-blur-md shadow-2xl">
         <button
